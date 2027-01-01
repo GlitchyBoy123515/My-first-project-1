@@ -170,8 +170,11 @@ function init3D(){
     scene.add(makeStars());content=new THREE.Group();scene.add(content);addLight();buildModel('blackhole');
     const resize=new ResizeObserver(()=>{if(!renderer)return;const w=viewer.clientWidth,h=viewer.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(viewer);
     animate();
-  }catch(err){console.warn('3D viewer could not start:',err);fallback.hidden=false;}
-}
+  }catch(err){
+  console.error('3D viewer error:', err);
+  fallback.textContent = '3D ERROR: ' + err.message;
+  fallback.hidden = false;
+  }
 
 document.querySelectorAll('.model-tab').forEach(btn=>btn.addEventListener('click',()=>buildModel(btn.dataset.model)));
 document.querySelector('#pauseModel')?.addEventListener('click',e=>{paused=!paused;e.currentTarget.innerHTML=paused?'▶ <span>Resume</span>':'Ⅱ <span>Pause</span>';e.currentTarget.setAttribute('aria-label',paused?'Resume animation':'Pause animation');});
