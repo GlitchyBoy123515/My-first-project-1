@@ -170,11 +170,10 @@ function init3D(){
     scene.add(makeStars());content=new THREE.Group();scene.add(content);addLight();buildModel('blackhole');
     const resize=new ResizeObserver(()=>{if(!renderer)return;const w=viewer.clientWidth,h=viewer.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(viewer);
     animate();
-  }catch(err){
-  console.error('3D viewer error:', err);
-    document.getElementById('fallback').textContent = '3D ERROR: ' + err.message;
-  fallback.textContent = '3D ERROR: ' + err.message;
-  fallback.hidden = false;
+    }catch(err){
+    console.error('3D viewer error:', err);
+    fallback.textContent = '3D ERROR: ' + err.message;
+    fallback.hidden = false;
   }
   }
 document.querySelectorAll('.model-tab')
