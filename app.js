@@ -176,6 +176,7 @@ function init3D(){
   fallback.hidden = false;
   }
 }
+}
 document.querySelectorAll('.model-tab')
 
 document.querySelectorAll('.model-tab').forEach(btn=>btn.addEventListener('click',()=>buildModel(btn.dataset.model)));
