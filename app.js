@@ -172,6 +172,7 @@ function init3D(){
     animate();
   }catch(err){
   console.error('3D viewer error:', err);
+    document.getElementById('fallback').textContent = '3D ERROR: ' + err.message;
   fallback.textContent = '3D ERROR: ' + err.message;
   fallback.hidden = false;
   }
