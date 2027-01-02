@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'https://esm.sh/three@0.170.0';
+import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 
 const profiles = [
   {name:'Yuri Gagarin',year:'1961',mission:'Vostok 1',tag:'FIRST HUMAN IN SPACE',category:['pioneer'],detail:'The first human to travel into space and orbit Earth. His flight lasted 108 minutes and opened the era of crewed spaceflight.'},
